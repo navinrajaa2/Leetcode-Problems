@@ -1,0 +1,26 @@
+class Solution {
+    public int findMirrorException(int[] nums) {
+        int end=nums.length;
+        for(int i=0;i<end;i++){
+            int reverse =reverseNumber(nums[i]);
+            boolean found=false;
+            for(int j=0;j<end;j++){
+                if(nums[j]==reverse){
+                    found=true;
+                }
+            }
+            if(!found){
+                return nums[i];
+            }
+        }
+        return -1;
+    }
+    public int reverseNumber(int num){
+        int sum=0;
+        while(num>0){
+            sum=sum*10+num%10;
+            num/=10;
+        }
+        return sum;
+    }
+}
