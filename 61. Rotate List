@@ -1,0 +1,32 @@
+class Solution {
+    public ListNode rotateRight(ListNode head, int k) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+        ListNode temp=head;
+        int count=1;
+        while(temp.next!=null){
+            count++;
+            temp=temp.next;
+        }
+        k=k%count;
+        for(int i=0;i<k;i++){
+            head=rotateList(head);
+        }
+        return head;
+    }
+    public ListNode rotateList(ListNode head) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+        ListNode temp = head;
+        while (temp.next.next != null) {
+            temp = temp.next;
+        }
+        ListNode newnode = temp.next;
+        temp.next = null;
+        newnode.next = head;
+        head = newnode;
+        return head;
+    }
+}
