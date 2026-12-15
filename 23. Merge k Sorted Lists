@@ -1,0 +1,21 @@
+class Solution {
+    public ListNode mergeKLists(ListNode[] lists) {
+        PriorityQueue<ListNode>pq=new PriorityQueue<>((a,b)->a.val-b.val); // There is a special DS know as PriorityQueue it perform min heap
+        for(int i=0;i<lists.length;i++){
+            if(lists[i]!=null){
+                pq.add(lists[i]);    //add node in the Queue wheather the the linked list get empty
+            }
+        }
+        ListNode dummy=new ListNode(0);
+        ListNode temp=dummy;
+        while(!pq.isEmpty()){
+            ListNode node=pq.poll(); // it push the min number to the node 
+            if(node.next!=null){
+                pq.add(node.next); // then it move to the next node
+            }
+            temp.next=node;        //add the node to dummy and 
+            temp=temp.next;        //move the temp to next point;
+        }
+        return dummy.next;
+    }
+}
