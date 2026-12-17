@@ -1,0 +1,15 @@
+class Solution {
+    public boolean uniqueOccurrences(int[] arr) {
+        HashMap<Integer,Integer>frequency=new HashMap<>();
+        for(int num:arr){
+            frequency.put(num,frequency.getOrDefault(num,0)+1);
+        }      //to got the frequency in the array
+        HashSet<Integer>set=new HashSet<>();  
+        // here the set are used to stored the unique value 
+        for(int freq:frequency.values()){
+            if(!set.add(freq))return false;
+            //in set if unqiue value it add or else it return false
+        }
+        return true;
+    }
+}
